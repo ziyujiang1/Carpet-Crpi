@@ -1,0 +1,19 @@
+plugins {
+    id 'maven-publish'
+}
+
+version = '0.3.1+26.3'
+base { archivesName = 'crpi-fakeplayer' }
+
+dependencies {
+    // Shared Minecraft, Loader and Carpet dependencies are declared by the workspace root.
+ }
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand 'version': project.version }
+}
+
+jar {
+    from('LICENSE') { rename { "${it}_${project.base.archivesName.get()}" } }
+}

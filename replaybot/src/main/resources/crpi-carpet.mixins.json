@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "package": "com.crpi.carpet.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "ServerPlayerRecorderMixin",
+    "ServerPlayerGameModeRecorderMixin",
+    "ServerGamePacketListenerImplRecorderMixin",
+    "LivingEntityDamageMixin",
+    "TransportItemsBetweenContainersMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "minVersion": "0.8"
+}
