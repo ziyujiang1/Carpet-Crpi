@@ -44,7 +44,7 @@ The item-to-container placement cache is now ported with a fresh 26.3 `isTargetV
 
 - This is a source migration pass, not a verified release. No compile or runtime test was performed, by request.
 - The continuous-placement callback injection is source-adapted against the documented 26.3 method/field surface, but still needs actual Mixin application and in-game validation; do not treat it as runtime-proven.
-- The Minecraft/Fabric/Carpet API surface is large; source-level names and method targets were checked against 26.3 Mojang-mapped references where available, but the complete project still requires a Java 25 + Gradle 9.6.0 source build and in-game tests before release.
+- The Minecraft/Fabric/Carpet API surface is large; source-level names and method targets were checked against 26.3 Mojang-mapped references where available, but the complete project still requires a Java 25 + Gradle 9.8.0 source build and in-game tests before release.
 - In particular, the complete FakePlayer action/control/navigation surface and ReplayBot replay/savestate paths still need a compiler-driven pass for any remaining 26.3 API mismatches.
 - Mixin target application and callback descriptors have not been runtime-validated. If a target signature differs in the exact Fabric Minecraft artifact, Mixin application may still fail.
 - Keep the legacy 1.21.11 mixins out of the active Mixin config.

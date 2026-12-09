@@ -5,7 +5,7 @@ pluginManagement {
         gradlePluginPortal()
     }
     plugins {
-        id 'net.fabricmc.fabric-loom' version '1.19-SNAPSHOT'
+        id 'net.fabricmc.fabric-loom' version '1.19.7'
     }
 }
 
