@@ -430,7 +430,7 @@ weighted
 
 ---
 
-## 录制
+## 录制 
 
 ```text
 /crpi rb record start <player>
