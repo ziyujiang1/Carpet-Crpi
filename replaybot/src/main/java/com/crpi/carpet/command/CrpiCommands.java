@@ -240,16 +240,16 @@ public final class CrpiCommands {
     }
 
     private static int help(CommandContext<CommandSourceStack> ctx) {
-        StringBuilder sb = new StringBuilder("\\n\\u00a7e=== CRPI Carpet 指令帮助 ===\\u00a7r\\n");
-        sb.append("\\u00a77[基础]\\u00a7r\\n");
-        sb.append("\\u00a77  /crpi help\\u00a77 - 显示此帮助\\u00a7r\\n");
-        sb.append("\\u00a77  /crpi profile [on|off|reset]\\u00a77 - 铜傀儡性能分析\\u00a7r\\n");
-        sb.append("\\u00a77[ReplayBot]\\u00a7r\\n");
-        sb.append("\\u00a77  /crpi rb record start|stop|cancel <玩家>\\u00a7r\\n");
-        sb.append("\\u00a77  /crpi rb file list|info|export|rename|delete ...\\u00a7r\\n");
-        sb.append("\\u00a77  /crpi rb play|pause|stop <假人> ...\\u00a7r\\n");
-        sb.append("\\u00a77  /crpi rb seek|speed|reverse|loop|status ...\\u00a7r\\n");
-        sb.append("\\u00a77  /crpi rb trigger|queue|state ...\\u00a7r\\n");
+        StringBuilder sb = new StringBuilder("\n\u00a7e=== CRPI Carpet 指令帮助 ===\u00a7r\n");
+        sb.append("\u00a77[基础]\u00a7r\n");
+        sb.append("\u00a77  /crpi help\u00a77 - 显示此帮助\u00a7r\n");
+        sb.append("\u00a77  /crpi profile [on|off|reset]\u00a77 - 铜傀儡性能分析\u00a7r\n");
+        sb.append("\u00a77[ReplayBot]\u00a7r\n");
+        sb.append("\u00a77  /crpi rb record start|stop|cancel <玩家>\u00a7r\n");
+        sb.append("\u00a77  /crpi rb file list|info|export|rename|delete ...\u00a7r\n");
+        sb.append("\u00a77  /crpi rb play|pause|stop <假人> ...\u00a7r\n");
+        sb.append("\u00a77  /crpi rb seek|speed|reverse|loop|status ...\u00a7r\n");
+        sb.append("\u00a77  /crpi rb trigger|queue|state ...\u00a7r\n");
         send(ctx, sb.toString());
         return 1;
     }
