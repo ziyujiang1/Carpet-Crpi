@@ -84,8 +84,8 @@ jobs:
           SOURCES_JAR="$(find coppergolem/build/libs -maxdepth 1 -type f -name '*-sources.jar' | head -n 1)"
           test -n "$MAIN_JAR"
           test -n "$SOURCES_JAR"
-          cp "$MAIN_JAR" "../release-artifacts/Carpet Crpi addition.jar"
-          cp "$SOURCES_JAR" "../release-artifacts/Carpet Crpi addition-sources.jar"
+          cp "$MAIN_JAR" "../release-artifacts/Carpet Crpi addition-0.1.0+26.3.jar"
+          cp "$SOURCES_JAR" "../release-artifacts/Carpet Crpi addition-0.1.0+26.3-sources.jar"
           ls -lah ../release-artifacts
 
       - name: Upload copper-golem build artifacts
@@ -93,8 +93,8 @@ jobs:
         with:
           name: crpi-copper-golem-26.3
           path: |
-            release-artifacts/Carpet Crpi addition.jar
-            release-artifacts/Carpet Crpi addition-sources.jar
+            release-artifacts/Carpet Crpi addition-0.1.0+26.3.jar
+            release-artifacts/Carpet Crpi addition-0.1.0+26.3-sources.jar
           if-no-files-found: error
 
       - name: Remove previous JAR assets from Release
@@ -120,6 +120,6 @@ jobs:
           name: Carpet Crpi addition
           generate_release_notes: true
           files: |
-            release-artifacts/Carpet Crpi addition.jar
-            release-artifacts/Carpet Crpi addition-sources.jar
+            release-artifacts/Carpet Crpi addition-0.1.0+26.3.jar
+            release-artifacts/Carpet Crpi addition-0.1.0+26.3-sources.jar
           overwrite_files: true
