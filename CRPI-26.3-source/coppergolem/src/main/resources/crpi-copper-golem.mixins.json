@@ -1,6 +1,6 @@
 {
   "required": true,
-  "package": "com.crpi.carpet.mixin",
+  "package": "com.crpi.coppergolem.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
     "TransportItemsBetweenContainersMixin"
