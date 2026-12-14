@@ -6,8 +6,7 @@
     "ServerPlayerRecorderMixin",
     "ServerPlayerGameModeRecorderMixin",
     "ServerGamePacketListenerImplRecorderMixin",
-    "LivingEntityDamageMixin",
-    "TransportItemsBetweenContainersMixin"
+    "LivingEntityDamageMixin"
   ],
   "injectors": {
     "defaultRequire": 1
