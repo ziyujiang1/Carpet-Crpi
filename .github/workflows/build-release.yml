@@ -22,17 +22,36 @@ jobs:
           java-version: "25"
           cache: gradle
 
-      - name: Extract uploaded source archive
+      - name: Inspect and extract uploaded source archive
         shell: bash
         run: |
+          set -euxo pipefail
           archive="CRPI-Minecraft-26.3-source-fixed.zip"
-          test -f "$archive"
+          if [ ! -f "$archive" ]; then
+            echo "::error::Archive not found at repository root: $archive"
+            find . -maxdepth 3 -type f -print | sort | head -200
+            exit 1
+          fi
+          echo "Archive details:"
+          ls -lh "$archive"
+          echo "Archive listing:"
+          unzip -l "$archive" | head -100
           mkdir -p _source
           unzip -q "$archive" -d _source
-          settings_file="$(find _source -name settings.gradle -o -name settings.gradle.kts | head -n 1)"
-          test -n "$settings_file"
-          project_dir="$(dirname "$settings_file")"
-          test -f "$project_dir/coppergolem/build.gradle"
+          echo "Extracted top-level paths:"
+          find _source -maxdepth 4 -type f -print | sort | head -200
+          module_build="$(find _source -type f -path '*/coppergolem/build.gradle' -print -quit)"
+          if [ -z "$module_build" ]; then
+            echo "::error::Archive does not contain coppergolem/build.gradle"
+            find _source -type f \( -name settings.gradle -o -name settings.gradle.kts -o -name build.gradle -o -name build.gradle.kts \) -print
+            exit 1
+          fi
+          project_dir="$(dirname "$(dirname "$module_build")")"
+          if [ ! -f "$project_dir/gradlew" ]; then
+            echo "::error::Gradle wrapper missing from project root: $project_dir"
+            exit 1
+          fi
+          echo "Resolved Gradle project root: $project_dir"
           echo "PROJECT_DIR=$project_dir" >> "$GITHUB_ENV"
 
       - name: Make Gradle wrapper executable
@@ -40,11 +59,12 @@ jobs:
 
       - name: Build copper-golem module
         working-directory: ${{ env.PROJECT_DIR }}
-        run: ./gradlew --no-daemon clean :coppergolem:build
+        run: ./gradlew --no-daemon clean :coppergolem:build --stacktrace
 
       - name: Collect distributable JAR
         shell: bash
         run: |
+          set -euxo pipefail
           mkdir -p release-artifacts
           find "$PROJECT_DIR/coppergolem/build/libs" -maxdepth 1 -type f -name '*.jar' \
             ! -name '*-sources.jar' ! -name '*-javadoc.jar' \
