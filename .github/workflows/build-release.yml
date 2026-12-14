@@ -76,24 +76,25 @@ jobs:
       - name: Build copper-golem module only
         run: ./gradlew --no-daemon clean :coppergolem:build --stacktrace
 
-      - name: Rename distributable JAR
+      - name: Prepare renamed release JARs
         shell: bash
         run: |
           mkdir -p ../release-artifacts
-          mapfile -t jars < <(find coppergolem/build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar' | sort)
-          if [ "${#jars[@]}" -ne 1 ]; then
-            echo "Expected exactly one distributable JAR, found ${#jars[@]}"
-            printf '%s\\n' "${jars[@]}"
-            exit 1
-          fi
-          cp "${jars[0]}" "../release-artifacts/Carpet Crpi addition.jar"
+          MAIN_JAR="$(find coppergolem/build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar' | head -n 1)"
+          SOURCES_JAR="$(find coppergolem/build/libs -maxdepth 1 -type f -name '*-sources.jar' | head -n 1)"
+          test -n "$MAIN_JAR"
+          test -n "$SOURCES_JAR"
+          cp "$MAIN_JAR" "../release-artifacts/Carpet Crpi addition.jar"
+          cp "$SOURCES_JAR" "../release-artifacts/Carpet Crpi addition-sources.jar"
           ls -lah ../release-artifacts
 
-      - name: Upload copper-golem build artifact
+      - name: Upload copper-golem build artifacts
         uses: actions/upload-artifact@v4
         with:
           name: crpi-copper-golem-26.3
-          path: release-artifacts/Carpet Crpi addition.jar
+          path: |
+            release-artifacts/Carpet Crpi addition.jar
+            release-artifacts/Carpet Crpi addition-sources.jar
           if-no-files-found: error
 
       - name: Publish GitHub Release
@@ -103,4 +104,7 @@ jobs:
           tag_name: ${{ inputs.release_tag || github.ref_name }}
           name: Carpet Crpi addition
           generate_release_notes: true
-          files: release-artifacts/Carpet Crpi addition.jar
+          files: |
+            release-artifacts/Carpet Crpi addition.jar
+            release-artifacts/Carpet Crpi addition-sources.jar
+          overwrite_files: true
