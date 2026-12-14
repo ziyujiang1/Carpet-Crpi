@@ -1,0 +1,27 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.19-SNAPSHOT' apply false
+}
+
+allprojects {
+    group = 'com.crpi'
+}
+
+subprojects {
+    apply plugin: 'java'
+
+    repositories {
+        mavenCentral()
+        maven { url = 'https://maven.fabricmc.net/' }
+        maven { url = 'https://api.modrinth.com/maven' }
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.release = 25
+    }
+
+    java {
+        toolchain { languageVersion = JavaLanguageVersion.of(25) }
+        withSourcesJar()
+    }
+}
