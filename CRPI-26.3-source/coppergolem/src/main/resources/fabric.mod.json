@@ -11,7 +11,7 @@
   "environment": "server",
   "entrypoints": {
     "main": [
-      "com.crpi.carpet.CrpiCarpetExtension"
+      "com.crpi.coppergolem.CrpiCarpetExtension"
     ]
   },
   "mixins": [
