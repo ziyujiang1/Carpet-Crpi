@@ -1,4 +1,4 @@
-package com.crpi.carpet.optimization;
+package com.crpi.coppergolem.optimization;
 
 import java.util.Map;
 import java.util.UUID;
