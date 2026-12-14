@@ -54,6 +54,17 @@ jobs:
           echo "Resolved Gradle project root: $project_dir"
           echo "PROJECT_DIR=$project_dir" >> "$GITHUB_ENV"
 
+      - name: Apply Minecraft 26.1+ Loom dependency configuration
+        shell: bash
+        run: |
+          set -euxo pipefail
+          module_build="$PROJECT_DIR/coppergolem/build.gradle"
+          echo "Before compatibility adjustment:"
+          grep -n 'modImplementation\|implementation' "$module_build" || true
+          sed -i 's/modImplementation/implementation/g' "$module_build"
+          echo "Build dependencies after adjustment:"
+          grep -n 'modImplementation\|implementation' "$module_build"
+
       - name: Make Gradle wrapper executable
         run: chmod +x "$PROJECT_DIR/gradlew"
 
