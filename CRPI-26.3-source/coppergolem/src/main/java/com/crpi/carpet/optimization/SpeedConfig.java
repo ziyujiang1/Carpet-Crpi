@@ -1,6 +1,6 @@
-package com.crpi.carpet.optimization;
+package com.crpi.coppergolem.optimization;
 
-import com.crpi.carpet.CrpiReference;
+import com.crpi.coppergolem.CrpiReference;
 
 /**
  * Holds the currently active speed multiplier derived from the
