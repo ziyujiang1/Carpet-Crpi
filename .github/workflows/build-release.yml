@@ -38,9 +38,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p release-artifacts
-          find fakeplayer/build/libs replaybot/build/libs -maxdepth 1 -type f -name '*.jar' \\
-            ! -name '*-sources.jar' ! -name '*-javadoc.jar' \\
-            -exec cp {} release-artifacts/ \\
+          find fakeplayer/build/libs replaybot/build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar' -exec cp {} release-artifacts/ ';'
           echo "Collected artifacts:"
           ls -lah release-artifacts
           test "$(find release-artifacts -maxdepth 1 -type f -name '*.jar' | wc -l)" -ge 2
