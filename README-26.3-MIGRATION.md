@@ -1,40 +1,26 @@
-# CRPI Minecraft 26.3 — source workspace
+# CRPI Copper Golem — Minecraft 26.3
 
-This is a **source-only WIP migration package**, not a verified release. It contains two Fabric server-side modules:
+This source workspace contains only the copper-golem sorter optimization module (`coppergolem/`). FakePlayer, ReplayBot, recorder/TAS functionality, their mixins, source trees, and their project dependencies have been removed.
 
-- `fakeplayer/` — CRPI-FakePlayer `0.3.1+26.3`
-- `replaybot/` — CRPI Carpet / ReplayBot `0.2.0+26.3`
+## Build configuration
+- Minecraft 26.3
+- Java 25
+- Gradle wrapper 9.8.0
+- Fabric Loader 0.20.1
+- Fabric Loom 1.19-SNAPSHOT
+- Fabric Carpet 26.3 (resolved automatically from the Modrinth Maven repository)
 
-## Workspace and dependencies
+The module depends only on Fabric Loader, Minecraft and Carpet. It does not depend on CRPI-FakePlayer or any bot/replay mod.
 
-The root Gradle project builds both subprojects. ReplayBot depends on FakePlayer through `implementation project(':fakeplayer')`. Both subprojects receive the shared Minecraft, Fabric Loader and supplied Carpet dependency from the root build.
+## Copper golem features retained
+- Copper golem `TransportItemsBetweenContainers` behavior mixin.
+- Configurable sorter speed (`copperGolemSorterSpeed`), profiler (`copperGolemProfiler`) and no-pathfinding mode (`copperGolemNoPathfinding`).
+- Item-to-container placement cache, short-lived positive target validation cache, continuous-placement guard and profiler metrics.
 
-| Component | Configured target |
-|---|---|
-| Minecraft | 26.3 |
-| Java toolchain / release | 25 |
-| Gradle wrapper | 9.8.0 |
-| Fabric Loader | 0.20.1 |
-| Fabric Loom | 1.19.7 |
-| Carpet | 26.3+v260915 (supplied JAR in `libs/`) |
+## Dependency resolution
 
-The root wrapper is `./gradlew` (Windows: `gradlew.bat`).
+Carpet is declared as a normal Fabric mod dependency using its published Modrinth Maven coordinate (`maven.modrinth:TQTTVgYE:yt9oDFOj`). Gradle downloads it automatically; no manually supplied JAR or `libs/` directory is needed. The built mod still requires Carpet to be installed in the game. No FakePlayer, ReplayBot, or other CRPI prerequisite mod is required.
 
-## Source work in this package
+## Verification
 
-See `MIGRATION-STATUS-26.3.md` for the detailed change log. The latest source-only pass covers:
-
-1. ReplayBot event timestamp synchronization and pending-event flush on finish.
-2. ReplayQueue active-entry/repeat lifecycle and scheduler retention when advancing to the next recording.
-3. ReplayTimeline tick-indexed event lookup with mutation-aware invalidation.
-4. Three-dimensional explicit waypoint routing through the A* movement graph, including bounded vertical search and corrected position keys.
-5. Mutual exclusion between FakePlayer ControlTask and NavigationManager movement ownership.
-6. Static Mixin configuration/reference audit; target descriptors still require runtime validation.
-7. Copper golem behavior adaptation against `TransportItemsBetweenContainers`.
-8. Fabric metadata, Java/Loader requirements, wrapper and source metadata review.
-
-## Verification boundary
-
-No Gradle build, Java compilation, remapping, Mixin application, JAR packaging, dedicated-server launch, or in-game test was run in this pass. The archive is a complete source workspace, not a compiled mod release. In particular, Mixin target descriptors and the copper-golem callback/state transitions must be validated against the exact 26.3 runtime before production use.
-
-The supplied Carpet JAR is a dependency input; it is not a build result. Java 25 and Gradle 9.8.0 are the configured target toolchain. If the local environment cannot provide them, do not treat a failed or skipped build as a successful verification.
+Source and build configuration were reviewed. A full Gradle build, Mixin application and in-game test have not been completed in this environment; validate with Java 25 before release.

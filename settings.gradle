@@ -5,7 +5,7 @@ pluginManagement {
         gradlePluginPortal()
     }
     plugins {
-        id 'net.fabricmc.fabric-loom' version '1.19.7'
+        id 'net.fabricmc.fabric-loom' version '1.19-SNAPSHOT'
     }
 }
 
@@ -19,4 +19,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = 'CRPI-Minecraft-26.3'
-include 'fakeplayer', 'replaybot'
+include 'coppergolem'
