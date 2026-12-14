@@ -1,5 +1,8 @@
 {
-  "rule.copperGolemSorterSpeed.name": "铜傀儡分拣速度",
-  "rule.copperGolemProfiler.name": "铜傀儡性能分析器",
-  "rule.copperGolemNoPathfinding.name": "铜傀儡无寻路模式"
+  "crpi-copper-golem.rule.copperGolemSorterSpeed.name": "铜傀儡分拣速度",
+  "crpi-copper-golem.rule.copperGolemSorterSpeed.desc": "控制铜傀儡的物品分拣速度。0 表示保持原版速度；auto 表示自动选择优化速度。",
+  "crpi-copper-golem.rule.copperGolemProfiler.name": "铜傀儡性能分析器",
+  "crpi-copper-golem.rule.copperGolemProfiler.desc": "启用铜傀儡物品分拣性能统计。",
+  "crpi-copper-golem.rule.copperGolemNoPathfinding.name": "铜傀儡无寻路模式",
+  "crpi-copper-golem.rule.copperGolemNoPathfinding.desc": "为支持的分拣优化关闭铜傀儡寻路。"
 }
