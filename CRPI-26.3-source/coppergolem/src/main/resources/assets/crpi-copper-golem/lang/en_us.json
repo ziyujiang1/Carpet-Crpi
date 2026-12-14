@@ -1,5 +1,8 @@
 {
-  "rule.copperGolemSorterSpeed.name": "Copper Golem Sorter Speed",
-  "rule.copperGolemProfiler.name": "Copper Golem Profiler",
-  "rule.copperGolemNoPathfinding.name": "Copper Golem No Pathfinding"
+  "crpi-copper-golem.rule.copperGolemSorterSpeed.name": "Copper Golem Sorter Speed",
+  "crpi-copper-golem.rule.copperGolemSorterSpeed.desc": "Controls the copper golem item sorting speed. 0 keeps the vanilla speed; auto selects the automatic optimized speed.",
+  "crpi-copper-golem.rule.copperGolemProfiler.name": "Copper Golem Profiler",
+  "crpi-copper-golem.rule.copperGolemProfiler.desc": "Enables performance profiling for copper golem item sorting.",
+  "crpi-copper-golem.rule.copperGolemNoPathfinding.name": "Copper Golem No Pathfinding",
+  "crpi-copper-golem.rule.copperGolemNoPathfinding.desc": "Disables copper golem pathfinding for the supported sorting optimization."
 }
