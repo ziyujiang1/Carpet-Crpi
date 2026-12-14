@@ -74,7 +74,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: crpi-copper-golem-26.3
-          path: coppergolem/build/libs/*.jar
+          path: CRPI-26.3-source/coppergolem/build/libs/*.jar
           if-no-files-found: error
 
       - name: Publish GitHub Release
@@ -83,4 +83,4 @@ jobs:
         with:
           name: Carpet Crpi addition
           generate_release_notes: true
-          files: coppergolem/build/libs/*.jar
+          files: CRPI-26.3-source/coppergolem/build/libs/*.jar
