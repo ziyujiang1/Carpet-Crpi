@@ -240,36 +240,16 @@ public final class CrpiCommands {
     }
 
     private static int help(CommandContext<CommandSourceStack> ctx) {
-        StringBuilder sb = new StringBuilder("\n\u00a7e=== CRPI Carpet 指令帮助 ===\u00a7r\n");
-        sb.append("\u00a77[录制]\u00a7r\n");
-        sb.append("\u00a77  /crpi record start [玩家]\u00a77 - 开始录制（默认自己）\u00a7r\n");
-        sb.append("\u00a77  /crpi record stop [玩家]\u00a77 - 停止并保存录制\u00a7r\n");
-        sb.append("\u00a77  /crpi record stopall\u00a77 - 停止所有录制并保存\u00a7r\n");
-        sb.append("\u00a77  /crpi record cancel <玩家>\u00a77 - 取消录制不保存\u00a7r\n");
-        sb.append("\u00a77  /crpi record status\u00a77 - 查看录制状态\u00a7r\n");
-        sb.append("\u00a77  /crpi record filter <玩家> ...\u00a77 - 选择性录制过滤器\u00a7r\n");
-        sb.append("\u00a77[文件]\u00a7r\n");
-        sb.append("\u00a77  /crpi file list [页数]\u00a77 - 列出录制文件\u00a7r\n");
-        sb.append("\u00a77  /crpi file info <文件> [--json]\u00a77 - 查看录制详情/元数据\u00a7r\n");
-        sb.append("\u00a77  /crpi file compare <文件1> <文件2>\u00a77 - 对比两个录制\u00a7r\n");
-        sb.append("\u00a77  /crpi file export <文件> --metadata|--stats\u00a77 - 导出元数据/统计\u00a7r\n");
-        sb.append("\u00a77  /crpi file delete|rename ...\u00a77 - 删除/重命名录制\u00a7r\n");
-        sb.append("\u00a77[重放]\u00a7r\n");
-        sb.append("\u00a77  /crpi replay load <文件> <假人>\u00a77 - 加载录制到假人\u00a7r\n");
-        sb.append("\u00a77  /crpi replay start <假人> [延迟Tick]\u00a77 - 开始重放\u00a7r\n");
-        sb.append("\u00a77  /crpi replay pause|stop <假人>\u00a77 - 暂停/停止\u00a7r\n");
-        sb.append("\u00a77  /crpi replay speed <假人> <倍率> [ramp ...]\u00a77 - 变速/渐变\u00a7r\n");
-        sb.append("\u00a77  /crpi replay step|stepback <假人> [步数]\u00a77 - 逐帧播放\u00a7r\n");
-        sb.append("\u00a77  /crpi replay reverse <假人> [from <Tick>]\u00a77 - 倒放\u00a7r\n");
-        sb.append("\u00a77  /crpi replay save|loadstate|states <假人> ...\u00a77 - 存档点\u00a7r\n");
-        sb.append("\u00a77  /crpi replay loop|seek|status ...\u00a77 - 循环/跳转/状态\u00a7r\n");
-        sb.append("\u00a77[状态]\u00a7r\n");
-        sb.append("\u00a77  /crpi state godmode|invisible|collision <假人> <true|false>\u00a77 - 假人状态\u00a7r\n");
-        sb.append("\u00a77  /crpi state gamemode <假人> <模式>\u00a77 - 锁定游戏模式\u00a7r\n");
-        sb.append("\u00a77  /crpi state glowing <假人> <颜色>\u00a77 - 发光轮廓\u00a7r\n");
-        sb.append("\u00a77  /crpi state apply|reset <假人> ...\u00a77 - 批量配置/重置\u00a7r\n");
-        sb.append("\u00a77[铜傀儡]\u00a7r\n");
-        sb.append("\u00a77  /crpi profile [on|off|reset]\u00a77 - 铜傀儡性能分析\u00a7r\n");
+        StringBuilder sb = new StringBuilder("\\n\\u00a7e=== CRPI Carpet 指令帮助 ===\\u00a7r\\n");
+        sb.append("\\u00a77[基础]\\u00a7r\\n");
+        sb.append("\\u00a77  /crpi help\\u00a77 - 显示此帮助\\u00a7r\\n");
+        sb.append("\\u00a77  /crpi profile [on|off|reset]\\u00a77 - 铜傀儡性能分析\\u00a7r\\n");
+        sb.append("\\u00a77[ReplayBot]\\u00a7r\\n");
+        sb.append("\\u00a77  /crpi rb record start|stop|cancel <玩家>\\u00a7r\\n");
+        sb.append("\\u00a77  /crpi rb file list|info|export|rename|delete ...\\u00a7r\\n");
+        sb.append("\\u00a77  /crpi rb play|pause|stop <假人> ...\\u00a7r\\n");
+        sb.append("\\u00a77  /crpi rb seek|speed|reverse|loop|status ...\\u00a7r\\n");
+        sb.append("\\u00a77  /crpi rb trigger|queue|state ...\\u00a7r\\n");
         send(ctx, sb.toString());
         return 1;
     }
