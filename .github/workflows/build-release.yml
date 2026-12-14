@@ -10,8 +10,12 @@ on:
 permissions:
   contents: write
 
+# The PR currently delivers the standalone copper-golem source under
+# CRPI-26.3-source. Validate that module independently; keep the existing
+# full-project build for pushes to main and version tags.
 jobs:
-  build:
+  build-full-project:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source
@@ -34,9 +38,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p release-artifacts
-          find fakeplayer/build/libs replaybot/build/libs -maxdepth 1 -type f -name '*.jar' \
-            ! -name '*-sources.jar' ! -name '*-javadoc.jar' \
-            -exec cp {} release-artifacts/ \;
+          find fakeplayer/build/libs replaybot/build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar' -exec cp {} release-artifacts/ ';'
           echo "Collected artifacts:"
           ls -lah release-artifacts
           test "$(find release-artifacts -maxdepth 1 -type f -name '*.jar' | wc -l)" -ge 2
@@ -54,3 +56,33 @@ jobs:
         with:
           generate_release_notes: true
           files: release-artifacts/*.jar
+
+  build-copper-golem:
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: CRPI-26.3-source
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: gradle
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x ./gradlew
+
+      - name: Build copper-golem module only
+        run: ./gradlew --no-daemon clean :coppergolem:build --stacktrace
+
+      - name: Upload copper-golem build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: crpi-copper-golem-26.3
+          path: CRPI-26.3-source/coppergolem/build/libs/*.jar
+          if-no-files-found: error
