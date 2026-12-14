@@ -44,7 +44,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: crpi-minecraft-26.3-jars
-          path: release-artifacts/*.jar
+          path:  CRPI-26.3-source/coppergolem/build/libs/*.jar
           if-no-files-found: error
 
   build-copper-golem:
