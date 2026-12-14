@@ -1,5 +1,5 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.19.7' apply false
+    id 'net.fabricmc.fabric-loom' version '1.19-SNAPSHOT' apply false
 }
 
 allprojects {
@@ -18,8 +18,8 @@ subprojects {
 
     dependencies {
         minecraft "com.mojang:minecraft:${rootProject.minecraft_version}"
-        implementation "net.fabricmc:fabric-loader:${rootProject.loader_version}"
-        implementation files(rootProject.file('libs/fabric-carpet-26.3+v260915.jar'))
+        modImplementation "net.fabricmc:fabric-loader:${rootProject.loader_version}"
+        modImplementation 'maven.modrinth:TQTTVgYE:yt9oDFOj'
     }
 
     tasks.withType(JavaCompile).configureEach {
