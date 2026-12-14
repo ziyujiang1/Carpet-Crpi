@@ -9,13 +9,24 @@ import com.crpi.carpet.optimization.SpeedConfig;
 import com.mojang.brigadier.CommandDispatcher;
 import java.util.Map;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.MinecraftServer;
 
 public final class CrpiCarpetExtension implements CarpetExtension, ModInitializer {
     private static final SettingsManager SETTINGS = new SettingsManager(CrpiReference.VERSION, CrpiReference.MOD_ID, "CRPI Copper Golem");
-    @Override public void onInitialize() { CarpetServer.manageExtension(this); }
+
+    @Override
+    public void onInitialize() {
+        // This addon changes server-side copper-golem behavior. Keep the mod discoverable
+        // on clients, but only register the Carpet extension on a dedicated/integrated server.
+        if (FabricLoader.getInstance().getEnvironmentType() == EnvType.SERVER) {
+            CarpetServer.manageExtension(this);
+        }
+    }
+
     @Override public void onGameStarted() { SETTINGS.parseSettingsClass(CrpiSettings.class); }
     @Override public SettingsManager extensionSettingsManager() { return SETTINGS; }
     @Override public String version() { return CrpiReference.VERSION; }
