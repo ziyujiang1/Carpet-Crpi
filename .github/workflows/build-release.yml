@@ -76,11 +76,24 @@ jobs:
       - name: Build copper-golem module only
         run: ./gradlew --no-daemon clean :coppergolem:build --stacktrace
 
+      - name: Rename distributable JAR
+        shell: bash
+        run: |
+          mkdir -p ../release-artifacts
+          mapfile -t jars < <(find coppergolem/build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar' ! -name '*-javadoc.jar' | sort)
+          if [ "${#jars[@]}" -ne 1 ]; then
+            echo "Expected exactly one distributable JAR, found ${#jars[@]}"
+            printf '%s\\n' "${jars[@]}"
+            exit 1
+          fi
+          cp "${jars[0]}" "../release-artifacts/Carpet Crpi addition.jar"
+          ls -lah ../release-artifacts
+
       - name: Upload copper-golem build artifact
         uses: actions/upload-artifact@v4
         with:
           name: crpi-copper-golem-26.3
-          path: CRPI-26.3-source/coppergolem/build/libs/*.jar
+          path: release-artifacts/Carpet Crpi addition.jar
           if-no-files-found: error
 
       - name: Publish GitHub Release
@@ -90,4 +103,4 @@ jobs:
           tag_name: ${{ inputs.release_tag || github.ref_name }}
           name: Carpet Crpi addition
           generate_release_notes: true
-          files: CRPI-26.3-source/coppergolem/build/libs/*.jar
+          files: release-artifacts/Carpet Crpi addition.jar
