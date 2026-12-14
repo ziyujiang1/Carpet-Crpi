@@ -200,5 +200,5 @@ Carpet Crpi addition 是一个面向 Minecraft 26.3 的 Fabric / Carpet 附属�
 - 开源协议：MIT
 
 **项目地址：**  
-https://github.com/ziyujiang1/Carpet-Crpi
+https://github.com/ziyujiang1/Carpet-Crpi-Addition
 
