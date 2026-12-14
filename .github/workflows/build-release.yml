@@ -10,12 +10,9 @@ on:
 permissions:
   contents: write
 
-# The PR currently delivers the standalone copper-golem source under
-# CRPI-26.3-source. Validate that module independently; keep the existing
-# full-project build for pushes to main and version tags.
 jobs:
   build-full-project:
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source
@@ -50,15 +47,8 @@ jobs:
           path: release-artifacts/*.jar
           if-no-files-found: error
 
-      - name: Publish GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with:
-          generate_release_notes: true
-          files: release-artifacts/*.jar
-
   build-copper-golem:
-    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v'))
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -84,5 +74,13 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: crpi-copper-golem-26.3
-          path: CRPI-26.3-source/coppergolem/build/libs/*.jar
+          path: coppergolem/build/libs/*.jar
           if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Carpet Crpi addition
+          generate_release_notes: true
+          files: coppergolem/build/libs/*.jar
