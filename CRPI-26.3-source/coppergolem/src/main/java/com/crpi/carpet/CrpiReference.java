@@ -1,4 +1,4 @@
-package com.crpi.carpet;
+package com.crpi.coppergolem;
 
 public final class CrpiReference {
     public static final String MOD_ID = "crpi-copper-golem";

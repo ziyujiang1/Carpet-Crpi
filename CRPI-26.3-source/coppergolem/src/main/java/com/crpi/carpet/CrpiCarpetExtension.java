@@ -1,11 +1,11 @@
-package com.crpi.carpet;
+package com.crpi.coppergolem;
 
 import carpet.CarpetServer;
 import carpet.CarpetExtension;
 import carpet.api.settings.SettingsManager;
 import carpet.utils.Translations;
-import com.crpi.carpet.optimization.GolemProfiler;
-import com.crpi.carpet.optimization.SpeedConfig;
+import com.crpi.coppergolem.optimization.GolemProfiler;
+import com.crpi.coppergolem.optimization.SpeedConfig;
 import com.mojang.brigadier.CommandDispatcher;
 import java.util.Map;
 import net.fabricmc.api.ModInitializer;

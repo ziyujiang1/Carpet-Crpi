@@ -1,4 +1,4 @@
-package com.crpi.carpet;
+package com.crpi.coppergolem;
 
 import carpet.api.settings.Rule;
 import carpet.api.settings.RuleCategory;

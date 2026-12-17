@@ -10,8 +10,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /**
  * Dispatches damage triggers only after vanilla accepted the damage.
- * Both the current ReplayBot trigger engine and the retained Carpet recorder
- * trigger engine are notified so both command surfaces keep their semantics.
+ * The active ReplayBot trigger engine is the sole recipient; the legacy
+ * Carpet recorder trigger engine is no longer part of the server tick lifecycle.
  */
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityDamageMixin {
@@ -23,6 +23,5 @@ public abstract class LivingEntityDamageMixin {
         }
         LivingEntity entity = (LivingEntity) (Object) this;
         com.crpi.replaybot.trigger.TriggerSystem.onEntityHurt(entity);
-        com.crpi.carpet.recorder.TriggerSystem.onEntityHurt(entity, source);
     }
 }

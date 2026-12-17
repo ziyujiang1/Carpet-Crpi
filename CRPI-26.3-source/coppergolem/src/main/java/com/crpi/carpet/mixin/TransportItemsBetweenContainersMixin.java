@@ -1,8 +1,8 @@
-package com.crpi.carpet.mixin;
+package com.crpi.coppergolem.mixin;
 
-import com.crpi.carpet.optimization.GolemProfiler;
-import com.crpi.carpet.optimization.ScanCache;
-import com.crpi.carpet.optimization.SpeedConfig;
+import com.crpi.coppergolem.optimization.GolemProfiler;
+import com.crpi.coppergolem.optimization.ScanCache;
+import com.crpi.coppergolem.optimization.SpeedConfig;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
